@@ -1,23 +1,19 @@
 package lol.maki.cits.token;
 
-import java.io.IOException;
-
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.JWTParser;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.web.client.RestClientSsl;
+import org.springframework.boot.restclient.autoconfigure.RestClientSsl;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.boot.web.client.RestClientCustomizer;
+import org.springframework.boot.restclient.RestClientCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.client.ClientHttpResponse;
-import org.springframework.web.client.DefaultResponseErrorHandler;
 import org.springframework.web.client.RestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -73,12 +69,10 @@ public class TokenControllerIntegrationTest {
 
 		@Bean
 		public RestClientCustomizer restClientBuilderCustomizer() throws Exception {
-			return restClientBuilder -> restClientBuilder.defaultStatusHandler(new DefaultResponseErrorHandler() {
-				@Override
-				protected void handleError(ClientHttpResponse response, HttpStatusCode statusCode) throws IOException {
-					// NO-OP
-				}
-			});
+			return restClientBuilder -> restClientBuilder.defaultStatusHandler(HttpStatusCode::isError,
+					(request, response) -> {
+						// NO-OP
+					});
 		}
 
 	}

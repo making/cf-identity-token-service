@@ -32,7 +32,7 @@ public final class JwtProps {
 	private final List<String> audience;
 
 	// to support `base64:` prefix
-	private static final ResourceLoader resourceLoader = new ApplicationResourceLoader();
+	private static final ResourceLoader resourceLoader = ApplicationResourceLoader.get();
 
 	public JwtProps(String keyId, String publicKey, String privateKey, List<String> audience) {
 		this.keyId = keyId;
